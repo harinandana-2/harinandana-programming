@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>String and Math Object</title>
+</head>
+<body>
+<h1>String and Math Object</h1>
+<h2>String Object</h2>
+<p id="string"></p>
+<h2>math object</h2>
+<p id="math"></p>
+
+<script>
+let text="hello world"
+let length = text.length;
+let char = text.charAt(1);
+let upper=text.toUpperCase();
+let lower=text.toLowerCase();
+let newtext=text.replace("hello world","apple,banana");
+
+document.getElementById("string").innerHTML = 
+  "The length of the string is: " + length + "<br>" +
+  "The second character is: " + char + "<br>"+ "the string in uppercase is: "+upper + "<br>" +
+  "the string in lowercase is: "+ lower + "<br>"+ "the new text is: "+newtext;
+  let num=5.7;
+  let round=Math.round(num);
+  let sqrt=Math.sqrt(num);
+  let power=Math.pow(2,3);
+  document.getElementById("math").innerHTML=
+  "the rounded number is :" +round + "<br>" +"the square root of  number is :" + sqrt + "<br>"+ "the power of number is :" +    power + "<br>";
+  
+</script>
+</body>
+</html>
+

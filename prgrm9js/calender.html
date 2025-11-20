@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple Calendar Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    .month {
+      display: inline-block;
+      margin: 20px;
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      width: 14.28%;
+      height: 30px;
+    }
+    th {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <h1>📅 Calendar Generator</h1>
+  <label for="year">Enter Year:</label>
+  <input type="number" id="year" placeholder="e.g. 2025">
+  <button onclick="generateCalendar()">Generate</button>
+
+  <div id="calendar"></div>
+
+  <script>
+    function generateCalendar() {
+      const year = document.getElementById("year").value;
+      if (!year) {
+        alert("Please enter a year!");
+        return;
+      }
+
+      const calendarDiv = document.getElementById("calendar");
+      calendarDiv.innerHTML = ""; // clear old content
+
+      const months = [
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+      ];
+
+      for (let month = 0; month < 12; month++) {
+        const firstDay = new Date(year, month, 1);
+        const lastDay = new Date(year, month + 1, 0);
+        const monthDiv = document.createElement("div");
+        monthDiv.className = "month";
+        monthDiv.innerHTML = `<h3>${months[month]}</h3>`;
+
+        let table = "<table><tr>";
+        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        for (let d of days) {
+          table += `<th>${d}</th>`;
+        }
+        table += "</tr><tr>";
+
+        for (let i = 0; i < firstDay.getDay(); i++) {
+          table += "<td></td>";
+        }
+
+        for (let date = 1; date <= lastDay.getDate(); date++) {
+          const day = new Date(year, month, date).getDay();
+          table += `<td>${date}</td>`;
+          if (day === 6) table += "</tr><tr>"; // new week
+        }
+
+        table += "</tr></table>";
+        monthDiv.innerHTML += table;
+        calendarDiv.appendChild(monthDiv);
+      }
+    }
+  </script>
+</body>
+</html>
+

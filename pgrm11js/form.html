@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<title></title>
+</head>
+<body style="background-color:green;color:white;font-family:arial;">
+<h2>form validation</h2>
+<form onsubmit="return validateform()">
+Name:<br>
+<input type="text" id="name"><br>
+email:<br>
+<input type="text" id="email"><br>
+password:<br>
+<input type="password" id="password"><br>
+confirm password:
+<input type="password" id="confirm"><br>
+<input type="reset" value="reset">
+<input type="submit" value="submit">
+</form>
+<script>
+function validateform()  {
+   var name = document.getElementById("name").value.trim();
+   var email = document.getElementById("email").value.trim();
+   var password = document.getElementById("password").value.trim();
+   var confirmPass = document.getElementById("confirm").value.trim();
+
+   if (name === "" || email === "" || password === "" || confirmPass === "") {
+     alert("Please fill all fields.");
+     return false;
+   }
+
+   if (password.length < 6) {
+     alert("Password must be at least 6 characters.");
+     return false;
+   }
+
+   if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+     alert("Enter a valid email.");
+     return false;
+   }
+
+   if (password !== confirmPass) {
+     alert("Passwords do not match.");
+     return false;
+   }
+
+   alert("Form submitted successfully!");
+   return true;
+}
+</script>
+</body>
+</html>
+
+
